@@ -1,0 +1,107 @@
+body {
+  width: 260px;
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.popup-frame {
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+#header {
+  background-color: #ff0000;
+  color: white;
+  margin: 0;
+  padding: 12px;
+  text-align: center;
+}
+fieldset {
+    padding: 10px;
+    margin-top: 10px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    margin: 6px 0;
+}
+
+input[type="checkbox"] {
+    margin-right: 6px;
+}
+
+.more-settings {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+#addBtn {
+  width: 23px;
+  height: 18px;
+  border: none;
+  background: #ff0000;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#addBtn:hover {
+  transform: scale(1.1);
+  background: #e60000;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 2px;
+  padding-top: 2px;
+
+  border-top: 1px solid #cfcfcf;
+}
+
+.theme-buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.theme-buttons button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 0;
+}
+
+#kofiBtn {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+body.dark {
+  background-color: #1f1f1f;
+  color: white;
+}
+
+body.dark fieldset {
+  border-color: #666;
+}
+
+body.dark legend {
+  color: white;
+}
+
+body.dark #header {
+  background-color: #cc0000;
+}

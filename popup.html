@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"/>
+  <link rel="stylesheet" href="popup.css">
+  <title>Video Essays Blocker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="popup-frame">
+    <h2 id="header">Youtube Video Essay Blocker</h2>
+    <fieldset>
+      <legend>Block Settings</legend>
+    
+      <label>
+        <input type="checkbox" class="time-limit" value="12">
+        Video Longer Than 12 Mins
+    </label>
+    
+    <label>
+        <input type="checkbox" class="time-limit" value="15">
+        Video Longer Than 15 Mins
+    </label>
+    
+    <label>
+        <input type="checkbox" class="time-limit" value="20">
+        Video Longer Than 20 Mins
+    </label>
+    
+    <label>
+        <input type="checkbox" class="time-limit" value="30">
+        Video Longer Than 30 Mins
+    </label>
+    </fieldset>
+
+    <div class="more-settings">
+      <button id="addBtn">+</button>
+      <span>More Settings</span>
+  </div>
+  
+  <fieldset id="advancedSettings" hidden>
+    <legend>Advanced Settings</legend>
+
+    <label>
+        <input type="checkbox" id="hideHome">
+        Hide In Home
+    </label>
+
+    <label>
+        <input type="checkbox" id="hideHistory">
+        Hide In History
+    </label>
+
+    <label>
+        <input type="checkbox" id="hideSearch">
+        Hide In Search Page
+    </label>
+
+    <label>
+        <input type="checkbox" id="hideChannel">
+        Hide In Channel Page
+    </label>
+
+</fieldset>
+  <footer class="footer">
+    <div class="theme-buttons">
+        <button id="lightBtn">☀️</button>
+        <button id="darkBtn">🌕</button>
+    </div>
+
+    <a id="kofiBtn" href="https://ko-fi.com/YOURNAME" target="_blank">
+        ❤️ Ko-fi
+    </a>
+</footer>
+</footer>
+<script src="popup.js"></script>
+  </div>
+  
+</body>
+</html>

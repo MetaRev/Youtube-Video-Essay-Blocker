@@ -1,3 +1,12 @@
+// Inject CSS to force YouTube grid to collapse correctly when elements are hidden
+const gridFixStyle = document.createElement("style");
+gridFixStyle.textContent = `
+    ytd-rich-grid-row, #contents.ytd-rich-grid-row {
+        display: contents !important;
+    }
+`;
+document.documentElement.appendChild(gridFixStyle);
+
 function getDurationInMinutes(timeString) {
     const parts = timeString.split(":").map(Number);
 
@@ -23,7 +32,7 @@ function shouldBlockVideos(settings) {
     const path = window.location.pathname;
 
     if (path === "/") {
-        return settings.hideHome;
+        return settings.hideHome !== false;
     }
 
     if (path.startsWith("/feed/history")) {
@@ -34,12 +43,16 @@ function shouldBlockVideos(settings) {
         return settings.hideSearch;
     }
 
+    if (path.startsWith("/watch")) {
+        return settings.hideWatch !== false;
+    }
+
     if (
         path.startsWith("/@") ||
         path.startsWith("/channel/") ||
         path.startsWith("/c/")
     ) {
-        return settings.hideChannel;
+        return !!(settings.hideChannel || settings.ch);
     }
 
     return false;
@@ -53,7 +66,9 @@ function scanVideos() {
             "hideHome",
             "hideHistory",
             "hideSearch",
-            "hideChannel"
+            "hideChannel",
+            "hideWatch",
+            "ch"
         ],
         (settings) => {
 
@@ -94,10 +109,12 @@ function scanVideos() {
                 if (durationMinutes > maxDuration) {
 
                     const videoCard =
-    durations[i].closest("yt-lockup-view-model") ||     // History
-    durations[i].closest("ytd-video-renderer") ||       // Search
     durations[i].closest("ytd-rich-item-renderer") ||   // Home
-    durations[i].closest("ytd-grid-video-renderer");    // Some channel layouts
+    durations[i].closest("ytd-video-renderer") ||       // Search
+    durations[i].closest("ytd-grid-video-renderer") ||  // Some channel layouts
+    durations[i].closest("yt-lockup-view-model") ||     // History
+    durations[i].closest("ytd-compact-video-renderer") || // Watch sidebar
+    durations[i].closest("ytd-playlist-panel-video-renderer"); // Playlist sidebar
                     console.log(
                         "Trying to hide:",
                         durationText,
@@ -127,6 +144,18 @@ window.addEventListener("scroll", () => {
     timeout = setTimeout(() => {
         scanVideos();
     }, 250);
+});
+
+// Observe DOM updates to catch dynamically loaded videos
+const observer = new MutationObserver(() => {
+    clearTimeout(timeout);
+    timeout = setTimeout(() => {
+        scanVideos();
+    }, 250);
+});
+observer.observe(document.body, {
+    childList: true,
+    subtree: true
 });
 
 scanVideos();

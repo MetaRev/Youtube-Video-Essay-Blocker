@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Video Essay Blocker",
-  "version": "1.0",
+  "version": "2.0",
   "description": "Blocks long form videos on youtube",
   "icons": {
     "64": "block.png"

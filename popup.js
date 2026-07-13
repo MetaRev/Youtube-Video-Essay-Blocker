@@ -78,7 +78,9 @@ const advancedOptions = [
     "hideHome",
     "hideHistory",
     "hideSearch",
-    "hideChannel"
+    "hideChannel",
+    "hideWatch",
+    "ch"
 ];
 
 advancedOptions.forEach(id => {
@@ -88,7 +90,11 @@ advancedOptions.forEach(id => {
     if (!checkbox) return;
 
     chrome.storage.local.get(id, (data) => {
-        checkbox.checked = data[id] || false;
+        if (data[id] !== undefined) {
+            checkbox.checked = data[id];
+        } else {
+            checkbox.checked = (id === "hideHome" || id === "hideWatch");
+        }
     });
 
     checkbox.addEventListener("change", () => {
